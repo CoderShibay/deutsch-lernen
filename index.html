@@ -31,7 +31,7 @@
             border-bottom: 4px solid var(--red);
         }
         .header-inner {
-            max-width: 860px;
+            max-width: 1060px; gap: 16px;
             margin: 0 auto;
             padding: 18px 24px;
             display: flex;
@@ -48,13 +48,13 @@
         .flag-bar span:nth-child(1) { background: #000; }
         .flag-bar span:nth-child(2) { background: #CC0000; }
         .flag-bar span:nth-child(3) { background: #FFCE00; }
-        h1 { font-size: 1.35rem; font-weight: 800; color: white; letter-spacing: -0.5px; }
+        h1 { font-size: 1.35rem; font-weight: 800; color: white; letter-spacing: -0.5px; white-space: nowrap; }
         h1 em { color: var(--gold); font-style: normal; }
 
-        nav { display: flex; gap: 6px; }
+        nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
         nav a {
             color: #999; text-decoration: none;
-            padding: 7px 16px; border-radius: 8px;
+            padding: 7px 12px; border-radius: 8px; white-space: nowrap;
             font-size: 0.85rem; font-weight: 600;
             transition: all 0.2s;
         }
@@ -270,6 +270,154 @@
             transition: background 0.2s;
         }
         .res-link:hover { background: var(--red); }
+
+        /* ── Story method ── */
+        .sm-intro { background: white; border-radius: 18px; padding: 20px 24px; box-shadow: var(--shadow); border-top: 4px solid var(--gold); margin-bottom: 20px; }
+        .sm-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+        .sm-step { font-size: 0.8rem; line-height: 1.45; color: var(--text); }
+        .sm-step b { display: block; color: var(--red); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; }
+        .sm-tabs, .sm-stages { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .sm-tab, .sm-stage, .sm-btn { padding: 7px 16px; border: 2px solid #ddd; background: white; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 700; color: var(--text); }
+        .sm-tab:hover, .sm-stage:hover, .sm-btn:hover { border-color: var(--black); }
+        .sm-tab.active, .sm-stage.active { background: var(--black); color: white; border-color: var(--black); }
+        .sm-btn:disabled { opacity: 0.35; cursor: default; }
+        .sm-view { display: none; } .sm-view.active { display: block; }
+        .sm-card { background: white; border-radius: 18px; padding: 26px; box-shadow: var(--shadow); min-height: 430px; }
+        .sm-qcard { min-height: 0; margin-top: 12px; }
+        .sm-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+        .sm-word { font-size: 2rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .sm-mean { font-size: 1.1rem; color: var(--red); font-weight: 700; margin-bottom: 14px; }
+        .sm-parts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+        .sm-chip { background: #f2f2f2; border-radius: 10px; padding: 5px 10px; font-size: 0.85rem; }
+        .sm-plus { font-weight: 800; color: var(--muted); }
+        .sm-story { background: #fff7cc; border-radius: 12px; padding: 12px 14px; line-height: 1.55; margin-bottom: 12px; }
+        .sm-keys { background: #f2f2f2; border-radius: 12px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 12px; }
+        .sm-hidden { filter: blur(5px); cursor: pointer; user-select: none; }
+        .sm-note { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+        .sm-mine { width: 100%; min-height: 64px; border: 2px solid #eee; border-radius: 12px; padding: 10px; font: inherit; font-size: 0.9rem; resize: vertical; margin-bottom: 10px; }
+        .sm-write { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+        .sm-write input { flex: 1; min-width: 200px; border: 2px solid #ddd; border-radius: 20px; padding: 8px 14px; font: inherit; }
+        .sm-ok { color: #1a8a3a; font-weight: 800; } .sm-no { color: var(--red); font-weight: 800; }
+        .sm-say { border: none; background: #f2f2f2; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; flex-shrink: 0; font-size: 0.85rem; }
+        .sm-say:hover, .sm-say.playing { background: var(--gold); }
+        .sm-nav { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+        .sm-nav .progress-bar { flex: 1; }
+        .sm-partgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+        .sm-part { background: white; border-radius: 14px; padding: 12px; box-shadow: var(--shadow); display: flex; gap: 10px; }
+        .sm-n { background: var(--black); color: white; border-radius: 10px; padding: 1px 7px; font-size: 0.7rem; }
+        .sm-small { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+        .sm-in { margin-top: 4px; color: var(--text); }
+
+        /* ── Top 1000 + Word Lists ── */
+        main.wide { max-width: 1060px; }
+        .wl-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        .wl-seg { display: inline-flex; border: 2px solid #ddd; border-radius: 20px; overflow: hidden; }
+        .wl-seg button { border: none; background: white; padding: 7px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; color: var(--text); }
+        .wl-seg button + button { border-left: 2px solid #ddd; }
+        .wl-seg button.active { background: var(--black); color: white; }
+        .wl-bar input { border: 2px solid #ddd; border-radius: 20px; padding: 7px 14px; font: inherit; font-size: 0.85rem; width: 220px; }
+        .wl-go { padding: 7px 16px; border: 2px solid var(--black); background: var(--black); color: white; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 700; }
+        .wl-chip { background: var(--gold); border-radius: 14px; padding: 4px 6px 4px 12px; font-size: 0.8rem; font-weight: 700; }
+        .wl-chip button { border: none; background: none; cursor: pointer; font-weight: 800; }
+        .wl-count { margin-left: auto; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+        .wl-legend { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+        .wl-box { background: white; border-radius: 18px; box-shadow: var(--shadow); height: calc(100vh - 290px); min-height: 360px; overflow-y: auto; }
+        .wl-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .wl-table th { position: sticky; top: 0; background: white; text-align: left; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); padding: 12px 10px; border-bottom: 2px solid #eee; z-index: 1; }
+        .wl-table td { padding: 7px 10px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+        .wl-n { color: var(--muted); font-size: 0.78rem; font-weight: 700; width: 48px; }
+        .wl-star { width: 70px; color: #b38f00; font-weight: 800; white-space: nowrap; }
+        .wl-star span { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+        .wl-in td { background: #fffbe0; }
+        .wl-de { font-weight: 700; white-space: nowrap; }
+        .wl-sayit { white-space: nowrap; font-size: 0.85rem; letter-spacing: 0.3px; }
+        .wl-sayit b { color: var(--red); font-weight: 700; }
+        .wl-ipa { font-size: 0.72rem; color: var(--muted); font-family: 'Lucida Grande', 'Segoe UI', sans-serif; }
+        .sm-pron { font-size: 1rem; color: var(--red); font-weight: 700; margin: -2px 0 2px; letter-spacing: 0.4px; }
+        .sm-pron span { color: var(--muted); font-weight: 400; font-size: 0.85rem; margin-left: 8px; }
+        .ln-alpha { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+        .ln-card { background: white; border-radius: 16px; padding: 14px; box-shadow: var(--shadow); cursor: pointer; border-top: 4px solid var(--black); }
+        .ln-card:hover { border-top-color: var(--gold); }
+        .ln-letter { font-size: 2.2rem; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+        .ln-letter small { font-size: 1.3rem; color: var(--muted); margin-left: 6px; font-weight: 700; }
+        .ln-name { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+        .ln-name b, .ln-exs, .ln-say { color: var(--red); font-weight: 700; }
+        .ln-snd { font-size: 0.82rem; line-height: 1.4; margin-bottom: 6px; min-height: 2.3em; }
+        .ln-ex { font-size: 0.82rem; color: #444; }
+        .ln-combo { font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+        .ln-n { font-weight: 800; font-size: 1.05rem; width: 90px; }
+        .ln-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+        .ln-panel { background: white; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+        .ln-panel ul { padding-left: 18px; line-height: 1.6; font-size: 0.9rem; }
+        .ln-big { font-size: 2.4rem; font-weight: 800; }
+        .ln-de { font-size: 1.3rem; font-weight: 700; margin: 4px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; word-break: break-all; }
+        .ln-say { font-size: 1rem; margin-bottom: 6px; }
+        .ln-pcard { min-height: 230px; }
+        /* ── nav more menu ── */
+        .nav-more { position: relative; }
+        .nav-menu { display: none; position: absolute; right: 0; top: 40px; background: var(--black); border: 1px solid #333; border-radius: 12px; padding: 8px; min-width: 190px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+        .nav-menu.open { display: block; }
+        .nav-menu a { display: block; }
+        .nav-menu-h { color: #666; font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 12px 4px; }
+        /* ── plan / grammar / tests ── */
+        .pl-chips { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-bottom: 16px; }
+        .pl-chip { position: relative; overflow: hidden; border: 2px solid #ddd; background: white; border-radius: 12px; padding: 6px 4px 9px; cursor: pointer; text-align: center; }
+        .pl-chip b { display: block; font-size: 0.9rem; } .pl-chip span { font-size: 0.66rem; color: var(--muted); font-weight: 700; }
+        .pl-chip i { position: absolute; left: 0; bottom: 0; height: 4px; background: #1a8a3a; }
+        .pl-chip.active { border-color: var(--black); background: var(--black); } .pl-chip.active b, .pl-chip.active span { color: white; }
+        .pl-chip.today { outline: 3px solid var(--gold); outline-offset: 1px; }
+        .pl-chip.pl-A1 { border-top: 4px solid #2a7de1; } .pl-chip.pl-A2 { border-top: 4px solid #e08a00; } .pl-chip.pl-B1 { border-top: 4px solid #cc0000; }
+        .pl-lvl { display: inline-block; color: white; border-radius: 8px; padding: 2px 9px; font-size: 0.75rem; font-weight: 800; margin-right: 8px; }
+        .pl-lvl.pl-A1, .gr-lvl.pl-A1 { background: #2a7de1; } .pl-lvl.pl-A2, .gr-lvl.pl-A2 { background: #e08a00; } .pl-lvl.pl-B1, .gr-lvl.pl-B1 { background: #cc0000; }
+        .pl-layout { display: grid; grid-template-columns: 1fr 280px; gap: 18px; align-items: start; }
+        .pl-main { background: white; border-radius: 18px; padding: 22px; box-shadow: var(--shadow); min-height: 500px; }
+        .pl-side { background: white; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); position: sticky; top: 16px; }
+        .pl-side-h { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+        .pl-today { display: flex; gap: 8px; align-items: flex-start; font-size: 0.86rem; padding: 4px 0; cursor: pointer; line-height: 1.35; }
+        .pl-stat { font-size: 0.82rem; margin-bottom: 8px; } .pl-stat b { float: right; }
+        .pl-bar { height: 6px; background: #eee; border-radius: 3px; margin-top: 4px; clear: both; } .pl-bar i { display: block; height: 100%; background: #1a8a3a; border-radius: 3px; }
+        .pl-week-h { display: flex; align-items: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; flex-wrap: wrap; gap: 4px; }
+        .pl-goal { color: var(--red); font-weight: 700; margin-bottom: 14px; }
+        .pl-sec { border-top: 1px solid #eee; padding: 14px 0 4px; }
+        .pl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .pl-row { font-size: 0.9rem; line-height: 1.55; margin-bottom: 4px; } .pl-row a { color: var(--text); font-weight: 700; }
+        .pl-resrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 10px; }
+        .pl-res { display: block; border: 2px solid #eee; border-radius: 12px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+        .pl-res:hover { border-color: var(--black); } .pl-res b { display: block; font-size: 0.88rem; } .pl-res span { font-size: 0.78rem; color: var(--muted); }
+        .pl-grid { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 6px; }
+        .pl-grid th { font-size: 0.72rem; color: var(--muted); padding: 6px 4px; text-align: center; }
+        .pl-grid td { border-top: 1px solid #f0f0f0; padding: 6px 4px; text-align: center; }
+        .pl-grid td.pl-rt { text-align: left; font-weight: 700; width: 38%; }
+        .pl-grid input, .pl-today input { width: 17px; height: 17px; cursor: pointer; }
+        .pl-blur { filter: blur(5px); cursor: pointer; }
+        .pl-wt-head { font-weight: 800; margin: 12px 0 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .pl-wt { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+        .pl-wtq, .gr-q { border: 2px solid #f0f0f0; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.9rem; }
+        .pl-opt { display: inline-block; margin: 6px 6px 0 0; padding: 6px 12px; border: 2px solid #ddd; background: white; border-radius: 16px; cursor: pointer; font-size: 0.84rem; color: var(--text); }
+        .pl-opt:hover { border-color: var(--black); } .pl-opt.picked { border-color: var(--black); background: #f2f2f2; }
+        .pl-opt.ok { border-color: #1a8a3a; background: #e3f5e8; } .pl-opt.no { border-color: var(--red); background: #fde8e8; }
+        .gr-layout { display: grid; grid-template-columns: 270px 1fr; gap: 18px; align-items: start; }
+        .gr-list { background: white; border-radius: 18px; padding: 12px; box-shadow: var(--shadow); position: sticky; top: 16px; max-height: calc(100vh - 140px); overflow-y: auto; }
+        .gr-lvl { color: white; font-weight: 800; font-size: 0.75rem; border-radius: 8px; padding: 3px 10px; margin: 8px 0 4px; display: inline-block; }
+        .gr-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.84rem; }
+        .gr-item span { flex: 1; } .gr-item small { color: var(--muted); font-size: 0.7rem; }
+        .gr-item:hover { background: #f2f2f2; } .gr-item.active { background: var(--black); color: white; } .gr-item.active small { color: #bbb; }
+        .gr-dot { flex: 0 0 auto !important; width: 14px; height: 14px; border: 2px solid #ccc; border-radius: 4px; }
+        .gr-points { padding-left: 20px; line-height: 1.65; font-size: 0.95rem; margin-bottom: 12px; }
+        .gr-table { border-collapse: collapse; margin: 8px 0; font-size: 0.9rem; }
+        .gr-table th, .gr-table td { border: 1px solid #e5e5e5; padding: 6px 12px; text-align: left; }
+        .gr-table th { background: #f6f6f6; font-size: 0.78rem; }
+        .gr-ex { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f3f3f3; }
+        .ts-part { border: 2px solid #f0f0f0; border-radius: 14px; padding: 14px; margin: 8px 0 18px; }
+        .ts-ph { font-weight: 800; margin-bottom: 8px; }
+        .ts-text { background: #fafafa; border-left: 4px solid var(--gold); padding: 10px 14px; line-height: 1.65; font-size: 0.95rem; margin-bottom: 10px; border-radius: 6px; }
+        .ts-model summary { cursor: pointer; font-weight: 700; margin: 8px 0; }
+        .ts-score { border-radius: 14px; padding: 16px; margin-top: 14px; line-height: 1.7; }
+        .ts-score.pass { background: #e3f5e8; } .ts-score.fail { background: #fde8e8; }
+        .wl-pos { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+        .wl-en { color: #444; }
+        .wl-say { border: none; background: #f2f2f2; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 0.75rem; }
+        .wl-say:hover, .wl-say.playing { background: var(--gold); }
     </style>
 </head>
 <body>
@@ -281,8 +429,22 @@
             <h1>Deutsch <em>Lernen</em></h1>
         </div>
         <nav>
-            <a href="#" class="active" onclick="showPage('flashcards',this);return false">Flashcards</a>
-            <a href="#" onclick="showPage('resources',this);return false">Resources</a>
+            <a href="#" data-page="plan" class="active" onclick="showPage('plan',this);return false">B1 Plan</a>
+            <a href="#" data-page="grammar" onclick="showPage('grammar',this);return false">Grammar</a>
+            <a href="#" data-page="tests" onclick="showPage('tests',this);return false">Tests</a>
+            <a href="#" data-page="flashcards" onclick="showPage('flashcards',this);return false">Flashcards</a>
+            <a href="#" data-page="lettnum" onclick="showPage('lettnum',this);return false">Letters &amp; Numbers</a>
+            <div class="nav-more">
+                <a href="#" id="navMoreBtn" onclick="document.getElementById('navMenu').classList.toggle('open');return false">More ▾</a>
+                <div class="nav-menu" id="navMenu">
+                    <div class="nav-menu-h">Words</div>
+                    <a href="#" data-page="top1000" onclick="showPage('top1000',this);return false">Top 1000</a>
+                    <a href="#" data-page="wordlists" onclick="showPage('wordlists',this);return false">Word Lists</a>
+                    <a href="#" data-page="video" onclick="showPage('video',this);return false">Story Method</a>
+                    <div class="nav-menu-h">Other</div>
+                    <a href="#" data-page="resources" onclick="showPage('resources',this);return false">Resources</a>
+                </div>
+            </div>
         </nav>
     </div>
 </header>
@@ -290,7 +452,7 @@
 <main>
 
     <!-- ══ FLASHCARDS PAGE ══ -->
-    <div id="page-flashcards" class="page active">
+    <div id="page-flashcards" class="page">
 
         <div class="section-label">Choose a Word Set</div>
         <div class="set-row" id="setRow"></div>
@@ -357,6 +519,194 @@
     </div><!-- /flashcards page -->
 
 
+    <!-- ══ B1 PLAN PAGE ══ -->
+    <div id="page-plan" class="page active">
+        <div class="section-label">12 weeks to B1 · A1 (weeks 1–4) → A2 (5–8) → B1 (9–12) · about 3 hours a day</div>
+        <div class="pl-chips" id="plChips"></div>
+        <div class="pl-layout">
+            <div class="pl-main" id="plMain"></div>
+            <div class="pl-side" id="plSide"></div>
+        </div>
+    </div><!-- /plan page -->
+
+    <!-- ══ GRAMMAR PAGE ══ -->
+    <div id="page-grammar" class="page">
+        <div class="section-label">Grammar A1 → B1 · 31 short lessons, in plan order</div>
+        <div class="gr-layout">
+            <div class="gr-list" id="grList"></div>
+            <div class="pl-main" id="grMain"></div>
+        </div>
+    </div><!-- /grammar page -->
+
+    <!-- ══ TESTS PAGE ══ -->
+    <div id="page-tests" class="page">
+        <div class="section-label">Level tests</div>
+        <div class="sm-tabs">
+            <button class="sm-tab ts-lvl active" data-v="A1" onclick="tsPick('A1')">A1 test</button>
+            <button class="sm-tab ts-lvl" data-v="A2" onclick="tsPick('A2')">A2 test</button>
+            <button class="sm-tab ts-lvl" data-v="B1" onclick="tsPick('B1')">B1 test</button>
+        </div>
+        <div class="pl-main" id="tsMain"></div>
+    </div><!-- /tests page -->
+
+
+    <!-- ══ LETTERS & NUMBERS PAGE ══ -->
+    <div id="page-lettnum" class="page">
+        <div class="section-label">Letters &amp; Numbers</div>
+        <div class="sm-tabs">
+            <button class="sm-tab ln-tab active" onclick="lnView('alpha',this)">Alphabet</button>
+            <button class="sm-tab ln-tab" onclick="lnView('combos',this)">Letter combos</button>
+            <button class="sm-tab ln-tab" onclick="lnView('numbers',this)">Numbers</button>
+            <button class="sm-tab ln-tab" onclick="lnView('practice',this)">Practice</button>
+        </div>
+
+        <div class="ln-view sm-view active" id="ln-alpha">
+            <div class="wl-legend">Tap a letter to hear its name and the example word. Red = how to say it (CAPITALS = stressed).</div>
+            <div class="ln-alpha" id="lnAlpha"></div>
+        </div>
+
+        <div class="ln-view sm-view" id="ln-combos">
+            <div class="wl-legend">German spelling is regular: learn these and you can read almost any word aloud.</div>
+            <div class="ln-panel" style="padding:0"><table class="wl-table">
+                <thead><tr><th>Letters</th><th>Sound</th><th></th><th>Example</th><th>Say it</th><th>English</th></tr></thead>
+                <tbody id="lnCombos"></tbody></table></div>
+        </div>
+
+        <div class="ln-view sm-view" id="ln-numbers">
+            <div class="ln-panel">
+                <div class="section-label">Number maker</div>
+                <div class="wl-bar">
+                    <input id="lnNumIn" placeholder="Any number, e.g. 1987" onkeydown="if(event.key==='Enter')lnMake()">
+                    <button class="wl-go" onclick="lnMake()">Say it in German</button>
+                </div>
+                <div id="lnNumOut"></div>
+            </div>
+            <div class="ln-cols">
+                <div class="ln-panel" style="padding:0"><table class="wl-table">
+                    <thead><tr><th>0–20</th><th></th><th>German</th><th>Say it</th></tr></thead><tbody id="lnNums"></tbody></table></div>
+                <div>
+                    <div class="ln-panel" style="padding:0"><table class="wl-table">
+                        <thead><tr><th>Tens &amp; big</th><th></th><th>German</th><th>Say it</th></tr></thead><tbody id="lnTens"></tbody></table></div>
+                    <div class="ln-panel"><div class="section-label">Rules</div><ul id="lnRules"></ul></div>
+                </div>
+            </div>
+            <div class="ln-panel" style="padding:0"><table class="wl-table">
+                <thead><tr><th>Ordinal</th><th></th><th>German</th><th>Say it</th><th>English</th></tr></thead><tbody id="lnOrd"></tbody></table></div>
+        </div>
+
+        <div class="ln-view sm-view" id="ln-practice">
+            <div class="sm-tabs">
+                <button class="sm-stage ln-pmode active" onclick="lnPMode('num',this)">Hear a number</button>
+                <button class="sm-stage ln-pmode" onclick="lnPMode('spell',this)">Hear a word spelled</button>
+            </div>
+            <div class="sm-tabs" id="lnRanges">
+                <button class="sm-stage ln-range active" onclick="lnRange(20,this)">0–20</button>
+                <button class="sm-stage ln-range" onclick="lnRange(100,this)">0–100</button>
+                <button class="sm-stage ln-range" onclick="lnRange(1000,this)">0–1000</button>
+                <button class="sm-stage ln-range" onclick="lnRange(9999,this)">0–9999</button>
+                <button class="sm-stage ln-range" onclick="lnRange(999999,this)">up to a million</button>
+            </div>
+            <div class="sm-card ln-pcard">
+                <div class="sm-tag" id="lnPScore">Score: 0 / 0</div>
+                <div class="sm-note" id="lnPAsk" style="margin-bottom:12px"></div>
+                <div class="sm-write">
+                    <button class="sm-btn" onclick="lnPlay()">🔊 Play again</button>
+                    <input id="lnPIn" placeholder="Your answer" onkeydown="if(event.key==='Enter')lnCheck()">
+                    <button class="sm-btn" onclick="lnCheck()">Check</button>
+                    <button class="sm-btn" onclick="lnNew()">Next →</button>
+                </div>
+                <div id="lnPRes" style="margin-top:10px;font-size:1.05rem"></div>
+            </div>
+        </div>
+    </div><!-- /lettnum page -->
+
+
+    <!-- ══ STORY METHOD PAGE ══ -->
+    <div id="page-video" class="page">
+        <div class="sm-intro">
+            <div class="section-label" style="margin-bottom:4px">Story Method · from <a href="https://youtu.be/2YGqEruaERM" target="_blank" style="color:inherit">Lady Writer's video</a></div>
+            <div class="sm-note">She learns Japanese kanji with James Heisig's <em>Remembering the Kanji</em>. Kanji are built from small parts, and so are German compound words.</div>
+            <div class="sm-steps">
+                <div class="sm-step"><b>1 · One exercise</b>Just this. A few words, then stop.</div>
+                <div class="sm-step"><b>2 · Parts first</b>Learn each small word before it's used.</div>
+                <div class="sm-step"><b>3 · Use meanings</b>Build the story from what each part means.</div>
+                <div class="sm-step"><b>4 · Make it strange</b>Funny, absurd, exaggerated sticks.</div>
+                <div class="sm-step"><b>5 · Less help</b>Story → keywords → your own story.</div>
+                <div class="sm-step"><b>6 · Write it</b>Write the word from memory.</div>
+            </div>
+        </div>
+
+        <div class="sm-tabs">
+            <button class="sm-tab active" onclick="smView('learn',this)">Learn</button>
+            <button class="sm-tab" onclick="smView('parts',this)">Parts</button>
+            <button class="sm-tab" onclick="smView('review',this)">Review</button>
+        </div>
+
+        <div class="sm-view active" id="sm-learn">
+            <div class="sm-stages">
+                <button class="sm-stage" data-s="1" onclick="smJump(1)">Part 1 · story given</button>
+                <button class="sm-stage" data-s="2" onclick="smJump(2)">Part 2 · keywords</button>
+                <button class="sm-stage" data-s="3" onclick="smJump(3)">Part 3 · your story</button>
+            </div>
+            <div class="sm-card" id="smCard"></div>
+            <div class="sm-nav">
+                <button class="nav-btn" id="smPrev" onclick="smGo(-1)">←</button>
+                <div class="progress-bar"><div class="progress-fill" id="smFill"></div></div>
+                <div class="progress-label" id="smPos"></div>
+                <button class="nav-btn" id="smNext" onclick="smGo(1)">→</button>
+            </div>
+        </div>
+        <div class="sm-view" id="sm-parts"></div>
+        <div class="sm-view" id="sm-review"></div>
+    </div><!-- /story method page -->
+
+
+    <!-- ══ TOP 1000 PAGE ══ -->
+    <div id="page-top1000" class="page">
+        <div class="section-label">The 1000 most-used German words</div>
+        <div class="wl-bar">
+            <div class="wl-seg">
+                <button data-wlg="top-order" data-v="most" class="active" onclick="wlTopSet('order','most')">Most used first ↓</button>
+                <button data-wlg="top-order" data-v="least" onclick="wlTopSet('order','least')">Least used first ↑</button>
+            </div>
+            <input id="wlTopQ" placeholder="German or English word" onkeydown="if(event.key==='Enter')wlTopSearch()">
+            <button class="wl-go" onclick="wlTopSearch()">Search</button>
+            <span id="wlTopChip"></span>
+            <span class="wl-count" id="wlTopCount"></span>
+        </div>
+        <div class="wl-legend">Ranked by how often each word is used in German films and TV (all its forms counted together: ist, war, bin → sein). <b>Say it</b>: CAPITALS = stressed part; kh = the throaty ch in "ich/Bach"; ü/ö = say "ee"/"ay" with rounded lips. Grey = exact IPA.</div>
+        <div class="wl-box"><table class="wl-table">
+            <thead><tr><th>Rank</th><th></th><th>German</th><th>Say it</th><th>Type</th><th>English</th></tr></thead>
+            <tbody id="wlTopBody"></tbody></table></div>
+    </div><!-- /top1000 page -->
+
+
+    <!-- ══ WORD LISTS PAGE ══ -->
+    <div id="page-wordlists" class="page">
+        <div class="section-label">1000 words per category</div>
+        <div class="set-row" id="wlCatRow" style="margin-bottom:12px"></div>
+        <div class="wl-bar">
+            <div class="wl-seg">
+                <button data-wlg="cat-show" data-v="all" class="active" onclick="wlCatSet('show','all')">All</button>
+                <button data-wlg="cat-show" data-v="top" onclick="wlCatSet('show','top')">★ In top 1000</button>
+                <button data-wlg="cat-show" data-v="rest" onclick="wlCatSet('show','rest')">Not in top 1000</button>
+            </div>
+            <div class="wl-seg">
+                <button data-wlg="cat-order" data-v="most" class="active" onclick="wlCatSet('order','most')">Most used ↓</button>
+                <button data-wlg="cat-order" data-v="least" onclick="wlCatSet('order','least')">Least used ↑</button>
+            </div>
+            <input id="wlCatQ" placeholder="German or English word" onkeydown="if(event.key==='Enter')wlCatSearch()">
+            <button class="wl-go" onclick="wlCatSearch()">Search</button>
+            <span id="wlCatChip"></span>
+            <span class="wl-count" id="wlCatCount"></span>
+        </div>
+        <div class="wl-legend">★ = also in the 1000 most-used words (its rank there is shown). Each list is ordered by how often the word is used. <b>Say it</b>: CAPITALS = stressed part; kh = the ch in "ich/Bach"; ≈ = guessed from spelling.</div>
+        <div class="wl-box"><table class="wl-table">
+            <thead><tr><th>#</th><th>Top 1000</th><th></th><th>German</th><th>Say it</th><th>Type</th><th>English</th></tr></thead>
+            <tbody id="wlCatBody"></tbody></table></div>
+    </div><!-- /wordlists page -->
+
+
     <!-- ══ RESOURCES PAGE ══ -->
     <div id="page-resources" class="page">
         <div class="section-label" style="margin-bottom:20px">Your Learning Resources</div>
@@ -394,6 +744,23 @@
                 <a class="res-link" href="https://learngerman.dw.com" target="_blank">Start learning</a>
             </div>
 
+
+            <div class="res-card"><div class="res-icon">🎞️</div><div class="res-type">Video course A1–B1</div><div class="res-title">DW Nicos Weg</div>
+                <div class="res-desc">Free story-based course with exercises, one level per plan phase. Find it on DW Learn German.</div>
+                <a class="res-link" href="https://learngerman.dw.com/en/overview" target="_blank">Open DW Learn German</a></div>
+            <div class="res-card"><div class="res-icon">📰</div><div class="res-type">Easy news A2–B1</div><div class="res-title">nachrichtenleicht</div>
+                <div class="res-desc">Short news in simple German with audio, new every week (Deutschlandfunk).</div>
+                <a class="res-link" href="https://www.nachrichtenleicht.de" target="_blank">Read</a></div>
+            <div class="res-card"><div class="res-icon">🎧</div><div class="res-type">Podcast</div><div class="res-title">Slow German</div>
+                <div class="res-desc">Everyday topics spoken slowly, with transcripts. Good for weeks 6–12.</div>
+                <a class="res-link" href="https://slowgerman.com" target="_blank">Listen</a></div>
+            <div class="res-card"><div class="res-icon">📝</div><div class="res-type">Official practice exams</div><div class="res-title">Goethe-Zertifikat A1 · A2 · B1</div>
+                <div class="res-desc">Free practice tests with audio and answers. Use at the end of weeks 4, 8 and 12.</div>
+                <a class="res-link" href="https://www.goethe.de/en/spr/kup/prf.html" target="_blank">Goethe exams</a></div>
+            <div class="res-card"><div class="res-icon">🗣️</div><div class="res-type">Speaking partners</div><div class="res-title">Tandem / HelloTalk</div>
+                <div class="res-desc">Free language exchange apps. From week 8: one conversation a week, from week 9: two.</div>
+                <a class="res-link" href="https://www.tandem.net" target="_blank">Tandem</a></div>
+
         </div>
     </div><!-- /resources page -->
 
@@ -402,6 +769,13 @@
 <script src="words.js"></script>
 <script src="words2.js"></script>
 <script src="words3.js"></script>
+<script src="wordlists.js"></script>
+<script src="story.js"></script>
+<script src="wl.js"></script>
+<script src="lettnum.js"></script>
+<script src="grammar.js"></script>
+<script src="tests.js"></script>
+<script src="plan.js"></script>
 <script>
 // SETS is defined in words.js (loaded above)
 
@@ -422,9 +796,15 @@ function showPage(id, el) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
     document.getElementById('page-' + id).classList.add('active');
-    if (el) el.classList.add('active');
+    const link = el || document.querySelector(`nav a[data-page="${id}"]`);
+    if (link) {
+        link.classList.add('active');
+        if (link.closest('.nav-menu')) document.getElementById('navMoreBtn').classList.add('active');
+    }
+    document.getElementById('navMenu').classList.remove('open');
+    document.querySelector('main').classList.toggle('wide', ['top1000','wordlists','lettnum','plan','grammar','tests'].includes(id));
 }
-
+document.addEventListener('click', e => { if (!e.target.closest('.nav-more')) document.getElementById('navMenu').classList.remove('open'); });
 // ─────────────────────────────────────────
 //  SET SELECTOR
 // ─────────────────────────────────────────
@@ -624,6 +1004,10 @@ document.addEventListener('keydown', e => {
 // ─────────────────────────────────────────
 buildSetRow();
 renderCard();
+buildStoryPage();
+buildWordListPages();
+buildLettNumPage();
+buildPlanPages();
 </script>
 </body>
 </html>
